@@ -1,7 +1,8 @@
 "use client";
 import React, { useEffect, useState, FormEvent, useRef } from "react";
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
-
+import Aos from "aos";
+import "aos/dist/aos.css";
 // Define your task type
 interface Task {
   id: string;
@@ -17,12 +18,18 @@ interface TaskInput {
 }
 
 // Supabase initialization
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL as string;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string;
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
+console.log(supabaseUrl);
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
 
 export const supabase: SupabaseClient = createClient(supabaseUrl, supabaseAnonKey);
 
 const TaskPage: React.FC =() => {
+
+    useEffect(() => {
+        Aos.init({ duration: 500, easing: "linear" });
+      }, []);
+    
     
   const [newTask, setNewTask] = useState<TaskInput>({ title: "", description: "" });
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -113,9 +120,9 @@ useEffect(() => {
 
   return (
     <section>
-      <div className="grid grid-cols-[150px_1fr] h-full  overflow-y-auto" ref={chatEndRef}>
-         <div className="border-2 border-[#36d5d0] bg-[#36d5d0] h-full"></div>
-        <div className="grid justify-center items-center capitalize text-black h-full  " >
+      <div className="grid grid-cols-[150px_1fr] h-screen  overflow-y-auto" ref={chatEndRef} data-aos="zoom-out-right">
+         <div className="border-2 border-[#36d5d0] bg-[#36d5d0] h-screen"></div>
+        <div className="grid justify-center items-center capitalize text-black h-screen  " >
           <form onSubmit={handleSubmit}  className="  w-150  flex flex-col justify-center items-center shadow-2xl h-120">
             <h1 className="text-3xl font-semibold py-2">Task Manager</h1>
 
